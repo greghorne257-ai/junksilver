@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>SilverAndGold2</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Junk Silver</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<form>
+  <div id="Home-Page-Top"></div>
+
+  <!-- Top Navigation Menu -->
+  <nav class="coin-nav">
+    <a href="#section-morgan">Morgan/Peace</a>
+    <a href="#section-eisenhower">Eisenhower</a>
+    <a href="#section-barber-half">Barber Half/Walking Half</a>
+    <a href="#section-franklin">Franklin Half/Kennedy 90%</a>
+    <a href="#section-kennedy-40">Kennedy 40%/Barber Q</a>
+    <a href="#section-standing-quarter">Standing Q/Washington Q</a>
+    <a href="#LibertyDime">Seated Liberty D/Barber D</a>
+    <a href="#MercuryDime">Mercury D/Roosevelt D</a>
+    <a href="#section-war-nickel">War Nickel/1 oz</a>
+    <a href="#Buy-or-Sell-Gold">Buy or Sell Gold</a>
+    <a href="#GSR-Section">Gold-Silver Ratio</a>
+  </nav>
+
+  <!-- Your existing silver sections here (all coin-groups) -->
+  
+  <!-- ... keep all your coin sections exactly as they are ... -->
+
+    <div class="coin-group">
+      
+      
+      
+      <div style="margin: 20px 0; text-align: center;">
+  <button type="button" onclick="saveStack()" class="back-to-top-btn">Save Stack</button>
+  <button type="button" onclick="loadStack()" class="back-to-top-btn">Load Stack</button>
+</div>
+      
+      
+      
+      
+     <div style="display: flex; gap: 10px; align-items: center;">
+       
+        
+              <div>
+                
+         Total $<input type="text" id="tot" size="30" disabled /> </div> 
+        <div class="container">
+         <a href="https://codepen.io/Greg-Horne/pen/azNgEWd" target="_parent">Reload page.</a></div> </div>
+          <div> Total Ounces:
+        <input type="text" id="totOunces" size="3" disabled /> </div>
+  <div class="container">
+     <div style="display: flex; gap: 10px; align-items: center;">
+        <button type="button" onclick="scrollToMiddle()" class="back-to-top-btn">To Middle</button>
+       Silver Spot <input type="text" inputmode="decimal" step="0.01" id="spot" value="72.78" size="5">
+<button type="button" onclick="scrollToBottom()" class="back-to-top-btn">To Bottom</button> 
+       
+  </div>
+  </div>
+ 
+  <div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;">
+    Ask/Total Paid:   <input type="text" inputmode="decimal" step="0.01" id="AskCost" placeholder="> Total" size="8">
+    <input type="button" onclick="calcPercentFromAsk()" value="->">
+    </div>
+     <div style="display: flex; gap: 10px; align-items: center;">
+    % over Spot/Premium % Over Melt:  <input type="text" inputmode="decimal" step="0.01" id="askPercent" value="10" size="8">
+    <input type="button" onclick="calcAskFromPercent()" value="<-">
+    </div>
+   
+    <div style="margin: 20px 0; text-align: center;">
+  <button type="button" onclick="togglePremiumInfo()" class="back-to-top-btn">Show/Hide Premium Info</button>
+</div>
+
+<div id="premiumInfo" style="display: none; margin: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 10px; border: 2px solid #ccc; font-size: 18px;">
+  <p>
+    Enter the amount you paid for the entire stack → see your premium % over melt value.<br>
+    Or enter a desired premium % → see the total cost.
+  </p>
+  <p>
+    Example: Dealer asks $350 for a stack worth $288 melt ('Total % for 50 mercury dimes) → ~21.5% premium.<br>
+    Typical junk silver premiums: 3–10% over melt (higher = I walk away).
+  </p>
+</div>
+ </div>
+      
+<p>How many coins / x face (70 times<br> 
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;face falue of coins)</p>
+ 
+<div class="coin-group">
+  <div style="display: flex; gap: 10px; align-items: center;" id="section-morgan">
+    <div>
+   <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no1" size="5" placeholder="How many?">
+    <input type="text" id="result1" size="10" readonly placeholder="Melt value">
+    </div>
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier1" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer1" size="10" readonly placeholder="Dealer offer">
+    </div>
+  </div>
+         <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Morgan Dollar Minted 1878-1904, 1921 
+  - 0.77344 troy ounces of 90% fine silver.
+</div>
+    
+  <div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;"  id="section-peace">
+    <div>
+     <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no2" size="5" placeholder="How many?">
+    <input type="text" id="result2" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier2" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer2" size="10" readonly placeholder="Dealer offer">
+          </div>
+    </div>
+  <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Peace Dollar 1921-1928, 1934-1935
+  - 0.7734 troy ounces of 90% fine silver.
+  </div>
+  
+        <div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;"  id="section-eisenhower">
+    <div>
+     <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no17" size="5" placeholder="How many?">
+    <input type="text" id="result17" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier17" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer17" size="10" readonly placeholder="Dealer offer">
+          </div>
+    </div>
+  <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Eisenhower Dollar 1971-1974 and special bicentennial editions in 1976 (marked with an 'S' mintmark)
+  -  0.316 troy ounce of 40% fine silver.
+  </div>
+
+  <div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-barber-half">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no3" size="5" placeholder="How many?">
+    <input type="text" id="result3" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier3" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer3" size="10" readonly placeholder="Dealer offer">
+          </div>
+    </div>
+         <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Barber Half Dollar : 1892-1915 - 0.3575  troy ounces of 90% fine silver.
+  </div>
+
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-walking-half">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no4" size="5" placeholder="How many?">
+    <input type="text" id="result4" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier4" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer4" size="10" readonly placeholder="Dealer offer"> 
+          </div>
+  </div>
+   <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Walking Liberty Half Dollar 1916-1947
+- 0.3575  troy ounces of 90% fine silver. 
+</div> 
+     
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-franklin">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no5" size="5" placeholder="How many?">     
+    <input type="text" id="result5" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier5" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer5" size="10" readonly placeholder="Dealer offer"> 
+          </div>
+  </div>
+         <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Franklin Half Dollar : 1948-1963
+ <br> 0.3575  troy ounces of 90% fine silver. 
+</div>
+    
+<div id="Home-Page-Middle"></div>
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;"  id="section-kennedy-90">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no6" size="5" placeholder="How many?">      
+    <input type="text" id="result6" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier6" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer6" size="10" readonly placeholder="Dealer offer">
+   </div>
+  </div>
+  <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Kennedy Half Dollar   1964 - 0.3575  troy ounces of 90% fine silver. 
+</div>
+  
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-kennedy-40">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no7" size="5" placeholder="How many?">     
+    <input type="text" id="result7" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier7" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer7" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+        <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Kennedy Half Dollar  1965-1970 - .1479 troy ounces of 40% fine silver. 
+</div>
+  
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-barber-quarter">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no8" size="5" placeholder="How many?">
+    <input type="text" id="result8" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier8" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer8" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+      <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Barber Quarter : 1892-1915 - .17875 troy ounces of 90% fine silver.
+</div>
+
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-standing-quarter">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no9" size="5" placeholder="How many?">
+    <input type="text" id="result9" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier9" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer9" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+          <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Standing Liberty Quarter 1916-1930 - .17875 troy ounces of 90% fine silver.
+</div>
+ 
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-washington-quarter">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no10" size="5" placeholder="How many?">
+    <input type="text" id="result10" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier10" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer10" size="10" readonly placeholder="Dealer offer">
+   </div>
+  </div>
+    <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Washington Quarter 1932, 1934-1964 - .17875 troy ounces of 90% fine silver.
+</div>
+
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="LibertyDime">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no11" size="5" placeholder="How many?">
+    <input type="text" id="result11" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier11" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer11" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+         <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Seated Liberty Dime 1836-1891 - .0723 troy ounces of 90% fine silver.
+</div>
+   
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="BarberDime">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no12" size="5" placeholder="How many?">
+    <input type="text" id="result12" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier12" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer12" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+   <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Barber Dime 1892-1916 - .0715 troy ounces.  90%
+</div>
+   
+<div class="coin-group">
+  <div style="display: flex; gap: 10px; align-items: center;" id="MercuryDime">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no13" size="5" placeholder="How many?">
+    <input type="text" id="result13" size="10" readonly placeholder="Melt value">
+          </div><div>
+     <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier13" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer13" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+        <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Mercury Dime 1916-1945 - .0715 troy ounces.  90%
+</div>
+  
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="RooseveltDime">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no14" size="5" placeholder="How many?">
+    <input type="text" id="result14" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier14" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer14" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+   <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - Roosevelt Dime 1946-1964 - .0715 troy ounces. 90%
+</div>
+ 
+<div class="coin-group">
+ <div style="display: flex; gap: 10px; align-items: center;" id="section-war-nickel">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no15" size="5" placeholder="How many?">
+    <input type="text" id="result15" size="10" readonly placeholder="Melt value">
+          </div><div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier15" size="5" placeholder="x Face">
+    <input type="text" id="dealerOffer15" size="10" readonly placeholder="Dealer offer">
+          </div>
+  </div>
+     <div>    <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - War Nickel 1942-1945 - .056 troy ounces.  35%
+  <br>
+</div>
+     
+ 
+<div class="coin-group">
+   <div style="display: flex; gap: 10px; align-items: center;" id="section-1oz">
+    <div>
+    <input type="tel" inputmode="decimal" pattern="[0-9]*" id="no16" size="5" placeholder="How many?">
+    <input type="text" id="result16" size="10" readonly placeholder="Melt value">
+          </div><div>
+      <input type="tel" inputmode="decimal" pattern="[0-9]*" id="multiplier16" size="5" readonly  placeholder="Bar x Face">
+    <input type="text" id="dealerOffer16" size="10" readonly placeholder="Dealer offer"> 
+          </div></div>
+      <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button> - 1 oz Coin or Bar - 1 troy ounces of 100% fine silver.<br> 
+  </div>
+  
+  
+  <!-- Gold Section -->
+  <div class="coin-group">
+    <div id="Buy-or-Sell-Gold" class="gold-section">
+      <div class="gold-row">
+        <div class="gold-item">
+         
+          <input type="tel" inputmode="decimal" pattern="[0-9.]*" id="goldSpot" placeholder="Gold Spot Price">
+        </div>
+        <div class="gold-item">
+          <input type="tel" inputmode="decimal" pattern="[0-9.]*" id="goldOunces" placeholder="How many Ounces">
+        </div>
+      </div>
+      <div class="gold-row">
+        <div class="gold-item">
+          <input type="tel" inputmode="decimal" pattern="[0-9.]*" id="goldPercent" value="" placeholder="Premium %">
+        </div>
+        <div class="gold-item">
+          <input type="text" id="goldTotal" readonly placeholder="Total">
+        </div>
+      </div>
+
+      <div class="gold-buttons">
+        <button type="button" onclick="calcGoldBuy()" class="tall-button">Buy<br>(Spot + %)</button>
+        <button type="button" onclick="calcGoldSell()" class="tall-button">Sell<br>(Spot - %)</button>
+      </div>
+
+      <div class="gold-back">
+        <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button>
+      </div>
+
+      <p class="gold-note">
+        Buy or Sell Gold — Dealers often quote 1 oz Gold Eagles as "spot plus 4%" (buy) or "spot minus 4%" (sell).
+      </p>
+    </div>
+  </div>
+
+  
+  
+  <div class="coin-group">
+  <div id="GSR-Section" class="gsr-section">
+    <h3 style="text-align: center; margin-bottom: 10px;">Gold-Silver Ratio (GSR)</h3>
+    <p style="font-size: 14px; text-align: center; margin-bottom: 15px;">
+      How many ounces of silver are needed to buy 1 ounce of gold.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center;">
+      <div style="flex: 1; min-width: 180px; text-align: center;">
+        <strong>Gold Spot:</strong>
+        <input type="tel" inputmode="decimal" pattern="[0-9.]*" id="gsrGold" size="10" placeholder="Gold Spot (auto from gold)">
+      </div>
+      <div style="flex: 1; min-width: 180px; text-align: center;">
+        <strong>Silver Spot:</strong>
+        <input type="tel" inputmode="decimal" pattern="[0-9.]*" id="gsrSilver" size="10" placeholder="Silver Spot (auto from silver)">
+      </div>
+    </div>
+       <div style="margin: 20px 0; text-align: center;">
+        <strong>GSR:</strong>
+        <input type="text" id="gsrResult" size="8" readonly placeholder="Ratio">
+     
+    </div>
+
+    <p style="font-size: 14px; margin-top: 15px; text-align: center;">
+      High ratio (>80): Silver relatively cheap<br>
+      Low ratio (<50): Silver relatively expensive<br>
+      Historical average: ~60–75
+    </p>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <button type="button" onclick="scrollToTop()" class="back-to-top-btn">Back To Top ↑</button>
+    </div>
+  </div>
+</div>
+  
+  
+  <!-- Your weight info toggle and other sections -->
+         <div style="text-align: center;">
+    <button type="button" onclick="openGmail()" class="back-to-top-btn">Email via Gmail</button> 
+                                                                       
+
+  <button type="button" onclick="toggleEmailInfo()" class="back-to-top-btn">Email Info</button>
+</div>
+ 
+<div id="emailInfo" style="display: none; margin: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 10px; border: 2px solid #ccc; font-size: 18px;">
+  <p>
+ Show/Hide Email Info:<br>
+    It will send and email with a title of 'Junk Silver Calculation'.  It will have the Spot Price and the Date.  It will have columns for Quantity | Sub Total | and Description.  You can use the | as a seperator when importing it into a spreadsheet. <br> <br> WARNING: If you delete browser cache (ex. Chrome, Safari...) you will loose all your data and have to enter it again.  It works on apple as long as you have GMail.
+  </p>
+ 
+  </p>
+</div>
+ </div>
+ 
+   <div class="container">    
+      <a href="https://codepen.io/Greg-Horne/pen/azNgEWd" target="_parent">Reload page.</a>  greghorne257@gmail.com 
+  </div> 
+</div>
+  </div>   
+ 
+  
+  <div style="margin: 20px 0; text-align: center;">
+  <button type="button" onclick="toggleInfo()" class="back-to-top-btn">Show/Hide Coin Weight Info</button>
+</div>
+    <div id="Home-Page-Bottom"></div>
+
+<div id="weightInfo" style="display: none; margin: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 10px; border: 2px solid #ccc;">
+  <p><strong>Dealers buy the circulated coins at a discounted weight assuming some has rubbed off. Weight should be in troy ounces.</strong></p>
+  
+  <p>Dealers can "pull a fast one" by listing precious metals in standard (avoirdupois) ounces (28.35g) instead of the required troy ounces (31.1g). This makes the buyer think they're getting a full ounce when they're getting ~9.7% less gold/silver for the same price, a significant loss, especially in larger transactions, because precious metals are priced by the heavier troy ounce, not the everyday ounce.</p>
+
+  <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+    <thead style="background-color: #f0f0f0;">
+      <tr>
+        <th style="padding: 8px; border: 1px solid #ccc;">Coin</th>
+        <th style="padding: 8px; border: 1px solid #ccc;">Circulated<br>Troy oz</th>
+        <th style="padding: 8px; border: 1px solid #ccc;">Un<br>circulated<br>Troy oz</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Morgan Dollar Minted 1878-1904, 1921</td><td style="padding: 8px; border: 1px solid #ccc;">.77344</td><td style="padding: 8px; border: 1px solid #ccc;">.7735</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Peace Dollar 1921-1928, 1934-1935</td><td style="padding: 8px; border: 1px solid #ccc;">.77344</td><td style="padding: 8px; border: 1px solid #ccc;">.77344</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Barber Half Dollar : 1892-1915</td><td style="padding: 8px; border: 1px solid #ccc;">.3575</td><td style="padding: 8px; border: 1px solid #ccc;">.3617</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Walking Liberty Half Dollar 1916-1947</td><td style="padding: 8px; border: 1px solid #ccc;">.3575</td><td style="padding: 8px; border: 1px solid #ccc;">.3617</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Franklin Half Dollar 1948-1963</td><td style="padding: 8px; border: 1px solid #ccc;">.3575</td><td style="padding: 8px; border: 1px solid #ccc;">.3617</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Kennedy Half Dollar 1964</td><td style="padding: 8px; border: 1px solid #ccc;">.3575</td><td style="padding: 8px; border: 1px solid #ccc;">.3617</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Kennedy Half Dollar 1965-1970</td><td style="padding: 8px; border: 1px solid #ccc;">.1479</td><td style="padding: 8px; border: 1px solid #ccc;">.1479</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Barber Quarter : 1892-1915</td><td style="padding: 8px; border: 1px solid #ccc;">.17875</td><td style="padding: 8px; border: 1px solid #ccc;">.18084</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Standing Liberty Quarter 1916-1930</td><td style="padding: 8px; border: 1px solid #ccc;">.17875</td><td style="padding: 8px; border: 1px solid #ccc;">.18084</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Washington Quarter 1932, 1934-1964</td><td style="padding: 8px; border: 1px solid #ccc;">.17875</td><td style="padding: 8px; border: 1px solid #ccc;">.1808</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Seated Liberty Dime 1836-1891</td><td style="padding: 8px; border: 1px solid #ccc;">.0723</td><td style="padding: 8px; border: 1px solid #ccc;">.0723</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Barber Dime 1892-1916</td><td style="padding: 8px; border: 1px solid #ccc;">.0715</td><td style="padding: 8px; border: 1px solid #ccc;">.0715</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Mercury Dime 1916-1945</td><td style="padding: 8px; border: 1px solid #ccc;">.0715</td><td style="padding: 8px; border: 1px solid #ccc;">.0723</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">Roosevelt Dime 1946-1964</td><td style="padding: 8px; border: 1px solid #ccc;">.0715</td><td style="padding: 8px; border: 1px solid #ccc;">.07234</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">War Nickel 1942-1945</td><td style="padding: 8px; border: 1px solid #ccc;">.056</td><td style="padding: 8px; border: 1px solid #ccc;">.05625</td></tr>
+      <tr><td style="padding: 8px; border: 1px solid #ccc;">1 oz Coin or Bar</td><td style="padding: 8px; border: 1px solid #ccc;">1 oz</td><td style="padding: 8px; border: 1px solid #ccc;">1 oz</td>
+      </tr>
+            
+    </tbody>
+  </table>
+
+  <p>My circulated weights were taken from web sites that had calculators so could be wrong. My uncirculated weights were taken from a Google search so any and all numbers may not be accurate. If you find that you strongly disagree with my numbers or find any other mistake please advise me as soon as possible.</p>
+  <p>
+   This calculator is only for figuring how much silver is in juink silver.  Numismatic coins differ from bullion in that their value is driven not just by metal content but also by historical, rarity, and collector appeal.  Most coin dealers will give you less than spot price for your coins. They will then sell them for a few percent over spot.  They have to make a profit.  Then they will check them to find out if they are possibly worth thousands more if they have numismatic value.  Be careful when selling coins.
+</div>
+  
+  
+  
+
+</form>
+
+<script src="myScript.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
